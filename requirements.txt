@@ -1,0 +1,6 @@
+pandas==2.2.3
+great-expectations==0.18.22
+pyodbc==5.2.0
+PyYAML==6.0.2
+behave==1.2.6
+numpy==1.26.4

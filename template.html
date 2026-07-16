@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Table Comparison Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; background-color: #fff; }
+        h1 { color: #333; }
+        h2 { color: #444; }
+        .status-match { color: green; }
+        .status-mismatch { color: red; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .row-mismatch {
+            background-color: #f8d7da;
+        }
+
+        /* Add a hidden class to hide matched rows */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Comparison Report: {{table1_name}} vs {{table2_name}}</h1>
+        <p><strong>Comparison Date:</strong> {{date}}</p>
+        <p><strong>Mismatches found:</strong> {{mismatch_count}}</p>
+
+        <!-- Add checkbox to ignore matched records -->
+        <label>
+            <input type="checkbox" id="ignoreMatched" onchange="toggleIgnoredRecords()">
+            Ignore Matched Records
+        </label>
+
+        <h2>Comparison Results:</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>CreatedDate</th>
+                    <th>Count in {{table1_name}}</th>
+                    <th>Count in {{table2_name}}</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{comparison_rows}}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Function to toggle ignored matched records
+        function toggleIgnoredRecords() {
+            const ignoreCheckbox = document.getElementById('ignoreMatched');
+            const rows = document.querySelectorAll('.status-match'); // Select rows with 'status-match' class
+
+            rows.forEach(row => {
+                if (ignoreCheckbox.checked) {
+                    row.closest('tr').classList.add('hidden');  // Add hidden class to hide the matched row
+                } else {
+                    row.closest('tr').classList.remove('hidden');  // Remove hidden class to show the matched row
+                }
+            });
+        }
+
+        // Ensure the checkbox works as soon as the page is loaded
+        window.onload = function() {
+            toggleIgnoredRecords();  // Call function to ensure matched records are hidden if checkbox is checked by default
+        }
+    </script>
+</body>
+</html>

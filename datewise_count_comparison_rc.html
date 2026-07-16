@@ -1,0 +1,46 @@
+
+    <html>
+    <head><title>Datewise Count Comparison</title></head>
+    <body>
+        <h2>Comparison Between:</h2>
+        <p><b>Source:</b> ADF.[Staging].[ringcentral_ListInventorybyModified]</p>
+        <p><b>Target:</b> Bronze.[ringcentral].[RingCentral_ListInventorybyModified]</p>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Date</th>
+      <th>Count_source</th>
+      <th>Count_target</th>
+      <th>Mismatch</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2025-07-08</td>
+      <td>5847</td>
+      <td>5847</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>2025-07-09</td>
+      <td>5823</td>
+      <td>5823</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>2025-07-10</td>
+      <td>5842</td>
+      <td>5842</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>2025-07-11</td>
+      <td>5137</td>
+      <td>5213</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+    </body>
+    </html>
+    

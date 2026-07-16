@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDVStatus Table Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; background-color: #fff; }
+        h1 { color: #333; }
+        .status-match { color: green; }
+        .status-mismatch { color: red; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .row-mismatch { background-color: #f8d7da; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IDVStatus Table Comparison</h1>
+        <p><strong>Comparison Date:</strong> {{date}}</p>
+        <p><strong>Mismatches found:</strong> {{mismatch_count}}</p>
+        <h2>Comparison Results:</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>IDVStatusId</th>
+                    <th>Exists in Bronze</th>
+                    <th>Exists in Silver</th>
+                    <th>Exists in Gold</th>
+                    <th>IDVStatus</th>
+                    <th>Match Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{comparison_rows}}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
